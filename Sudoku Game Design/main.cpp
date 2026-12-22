@@ -6,6 +6,12 @@
 //  Copyright © 2016 Gary. All rights reserved.
 //
 
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
 class Solution {
 public:
     void solveSudoku(vector<vector<char> > &board) {
@@ -63,3 +69,21 @@ public:
         return true;
     }
 };
+
+int main(int argc, const char * argv[]) {
+    vector<string> puzzle = {
+        "53..7....", "6..195...", ".98....6.",
+        "8...6...3", "4..8.3..1", "7...2...6",
+        ".6....28.", "...419..5", "....8..79"
+    };
+    vector<vector<char>> board;
+    for (const string &row : puzzle) board.push_back(vector<char>(row.begin(), row.end()));
+
+    Solution().solveSudoku(board);
+
+    for (const auto &row : board) {
+        for (char c : row) cout << c << ' ';
+        cout << '\n';
+    }
+    return 0;
+}
